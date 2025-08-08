@@ -1,0 +1,72 @@
+{
+    "_id": "d5070d28-6aa8-41ce-b531-4b75c9e35699",
+    "colName": "stories",
+    "created": "2025-08-06T20:21:33.508Z",
+    "sortNum": 10000,
+    "folders": [],
+    "requests": [
+        {
+            "_id": "c65f22c7-39d3-4811-96e9-a7015a11adaa",
+            "colId": "d5070d28-6aa8-41ce-b531-4b75c9e35699",
+            "containerId": "",
+            "name": "CreateStory",
+            "url": "http://localhost:5000/api/stories",
+            "method": "POST",
+            "sortNum": 10000,
+            "created": "2025-08-06T20:21:53.474Z",
+            "modified": "2025-08-06T20:41:32.821Z",
+            "headers": [
+                {
+                    "name": "Content-Type",
+                    "value": "application/json"
+                }
+            ],
+            "body": {
+                "type": "json",
+                "raw": "{\n\t\t\"name\": \"hope\",\n\t\t\"title\": \"A Beacon of Hope\",\n\t\t\"slug\": \"a-beacon-of-hope\",\n\t\t\"description\": \"A moving story about finding hope in the darkest of times.\",\n\t\t\"likes\": 0,\n\t\t\"content\": [\n\t\t\t\"In a war-torn country, a bigle of hope emerged in the form of a promising young doctor named Sara. Amidst the chaos and destruction, Sara dedicated her life to providing medical care to those affected by the conflict. Her clinic became a sanctuary for the wounded and a symbol of hope for the community.\",\n\t\t\t\"Despite the constant danger, Sara and her team worked tirelessly, often risking their own lives to save others. They treated injuries, provided vaccinations, and offered comfort to those in despair. Sara's unwavering commitment to her patients inspired others to join her cause, creating a network of support and compassion.\",\n\t\t\t\"As the war raged on, Sara's clinic became a beacon of hope, not just for the physical healing it provided, but also for the emotional strength it fostered. People from all walks of life came together, united by the desire to rebuild their shattered lives.\",\n\t\t\t\"One day, a ceasefire was declared, and the community began the long process of recovery. Sara's clinic played a crucial role in this effort, helping to restore health and hope to the people. Her story became a testament to the power of hope and resilience, showing that even in the darkest of times, there is always a light that can guide us forward.\",\n\t\t\t\"Sara's legacy lived on, inspiring future generations to believe in the power of hope and the strength of the human spirit.\"\n\t\t],\n\t\t\"comments\": []\n\t}",
+                "form": []
+            }
+        },
+        {
+            "_id": "b5a7e7e8-867f-49a2-b668-699b06abef10",
+            "colId": "d5070d28-6aa8-41ce-b531-4b75c9e35699",
+            "containerId": "",
+            "name": "GetStories",
+            "url": "http://localhost:5000/api/stories",
+            "method": "GET",
+            "sortNum": 20000,
+            "created": "2025-08-06T21:12:27.742Z",
+            "modified": "2025-08-06T21:12:42.824Z",
+            "headers": []
+        },
+        {
+            "_id": "5299ade7-ddb2-4e1b-9363-7c8a2d764003",
+            "colId": "d5070d28-6aa8-41ce-b531-4b75c9e35699",
+            "containerId": "",
+            "name": "LikeStory",
+            "url": "http://localhost:5000/api/stories/journey/like",
+            "method": "PUT",
+            "sortNum": 30000,
+            "created": "2025-08-06T23:50:09.386Z",
+            "modified": "2025-08-06T23:50:38.530Z",
+            "headers": []
+        },
+        {
+            "_id": "74a93c99-f79d-4024-b679-e1cb4da3c120",
+            "colId": "d5070d28-6aa8-41ce-b531-4b75c9e35699",
+            "containerId": "",
+            "name": "Add Comment",
+            "url": "http://localhost:5000/api/stories/journey/comments",
+            "method": "POST",
+            "sortNum": 40000,
+            "created": "2025-08-07T15:05:12.395Z",
+            "modified": "2025-08-07T15:06:38.787Z",
+            "headers": [],
+            "body": {
+                "type": "json",
+                "raw": "{\n  \"writtenBy\": \"Kate Winward\",\n  \"content\": \"Meh.  Boring.  JUST KIDDING!  It was great!\"\n}",
+                "form": []
+            }
+        }
+    ]
+}

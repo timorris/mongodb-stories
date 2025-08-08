@@ -28,6 +28,14 @@ const StoryCommentsForm = ({story} : {story: Story}) => {
 		setCurrentStory(story);
 	}, [story]);
 
+	const submitComment = async () => {
+		const token = user && (await user.getIdToken());
+		const updatedStory = await addComment(story.name, writtenByText, contentText, token || '');
+		setWrittenByText('');
+		setContentText('');
+		updatedStory.data && setCurrentStory(updatedStory.data);
+	};
+
 	return (
 		<section className="self-center w-full text-white lg:max-w-3xl space-y-6 px-8 lg:px-0" >
 			{user ? (
@@ -35,10 +43,7 @@ const StoryCommentsForm = ({story} : {story: Story}) => {
 				onSubmit={async (e) => {
 					e.preventDefault();
 					if (!story.name) { return }
-					const updatedStory = await addComment(story.name, writtenByText, contentText);
-					setWrittenByText('');
-					setContentText('');
-					updatedStory.data && setCurrentStory(updatedStory.data);
+					await submitComment();
 			}}>
 				<h3 className="text-2xl font-bold mb-4">Add a Comment</h3>
 				<label htmlFor="name" className="flex flex-col text-xl gap-2 focus-within:[#FF6500] focus-within:font-bold">

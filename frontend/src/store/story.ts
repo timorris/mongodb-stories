@@ -6,6 +6,7 @@ interface Story {
 	slug: string;
 	description: string
 	likes: number;
+	likeIds: string[];
 	content: string[];
 	comments: { writtenBy: string, content: string }[];
 }
@@ -25,7 +26,7 @@ interface StoryState {
 	fetchStories: () => Promise<Story[]>;
 	createStory: (story: Story) => Promise<StoryResponse>;
 	likeStory: (name: string, token: string) => Promise<StoryResponse>;
-	addComment: (name: string, writtenBy: string, content: string) => Promise<StoryResponse>;
+	addComment: (name: string, writtenBy: string, content: string, token: string) => Promise<StoryResponse>;
 }
 
 export const useStoryState = create<StoryState>()(
@@ -37,6 +38,7 @@ export const useStoryState = create<StoryState>()(
 			slug: '',
 			description: '',
 			likes: 0,
+			likeIds: [],
 			content: [],
 			comments: []
 		},
@@ -79,6 +81,7 @@ export const useStoryState = create<StoryState>()(
 				title: story.title,
 				slug: story.slug,
 				likes: story.likes,
+				likeIds: story.likeIds,
 				description: story.description,
 				content: story.content,
 				comments: story.comments
@@ -146,7 +149,7 @@ export const useStoryState = create<StoryState>()(
 
 			return failure;
 		},
-		addComment: async (name, writtenBy, content) => {
+		addComment: async (name, writtenBy, content, token) => {
 			if (!name || !writtenBy || !content) {
 				const response: StoryResponse = {
 					success: false,
@@ -163,7 +166,8 @@ export const useStoryState = create<StoryState>()(
 			const res = await fetch(`http://localhost:5000/api/stories/${name}/comments`, {
 				method: 'POST',
 				headers: { 
-					'Content-Type': 'application/json'
+					'Content-Type': 'application/json',
+					'authtoken': token
 				},
 				body: JSON.stringify(newComment)
 			});

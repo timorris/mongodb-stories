@@ -33,6 +33,7 @@ const StoryPage : React.FC = () => {
 	const {name} = useParams();
 	const { fetchStory, likeStory } = useStoryState();
 	const [currentStory, setCurrentStory] = useState<Story | null>(initStory);
+	const [error, setError] = useState('');
 
 	const handleLikeClick = async () => {
 		if (!currentStory?.name) { 
@@ -45,6 +46,9 @@ const StoryPage : React.FC = () => {
 		const result = await likeStory(currentStory.name, token || '');
 		if (result.data) {
 			setCurrentStory(result.data);
+		}
+		else if (!result.success) {
+			result.message && setError(result.message);
 		}
 	};
 
@@ -66,6 +70,14 @@ const StoryPage : React.FC = () => {
 		);
 	}
 
+	const renderLikesText = () => {
+
+		return (
+			`${currentStory.likes} ${currentStory.likes === 1 ? 'Like' : 'Likes'}`
+		);
+
+	};
+
 	return (
 		<>
 			<h1 className="text-white text-center text-3xl">{currentStory.title}</h1>
@@ -76,10 +88,11 @@ const StoryPage : React.FC = () => {
 						<p key={index} className="text-xl my-4">{paragraph}</p>
 					))}
 				</div>
-				<p className="text-[#10acf1] flex flex-col mt-4">
-					{currentStory.likes} {" "} {currentStory.likes === 1 ? 'Like' : 'Likes'}
+				{error && (<p className="text-[#FF6500] text-l font-bold">{error}</p>)}
+				<p className="text-[#10acf1] mt-4">
+					{renderLikesText()}
 				</p>
-				<p className="text-[#10acf1] flex flex-col">
+				<p className="text-[#10acf1]">
 					{
 						user && (
 							<Link to={`/stories/${name}`} onClick={() => handleLikeClick()} > <HiOutlineHandThumbUp /> </Link>

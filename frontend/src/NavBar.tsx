@@ -12,10 +12,10 @@ const NavBar = () => {
 		<nav className="px-4 py-8 bg-[#FF6500] w-full 2xl:rounded-b">
 			<ul className="flex justify-between flex-wrap gap-x-8 gap-y-4 text-white font-bold sm:justify-center sm:gap-x-16 *:text-xl">
 				<li>
-					<Link to="/">Home</Link>
+					<Link to="/" className="hover:text-[#0b182b]">Home</Link>
 				</li>
 				<li>
-					<Link to="/stories">Stories </Link>
+					<Link to="/stories" className="hover:text-[#0b182b]">Stories </Link>
 				</li>
 				{
 					isLoading ? (<li>Loading...</li>) : (
@@ -25,9 +25,9 @@ const NavBar = () => {
 						)} 
 						<li>
 							{ user ? (
-									<button onClick={() => { signOut(getAuth()); navigate('/'); }}>Log Out</button>
+									<button className="hover:text-[#0b182b]" onClick={() => { signOut(getAuth()); navigate('/'); }}>Log Out</button>
 								) : (
-									<button onClick={() => navigate('/login')}>Login In</button>
+									<button className="hover:text-[#0b182b]" onClick={() => navigate('/login')}>Login In</button>
 								) }
 						</li>
 						</>

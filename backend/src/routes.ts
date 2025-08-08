@@ -11,20 +11,22 @@ interface AuthRequest extends Request {
 const authMiddleware = async (req: AuthRequest, res: Response, next: NextFunction) => {
 	const {authtoken} = req.headers;
 
-	if (authtoken && Array.isArray(authtoken) ? authtoken[0] !== '' : authtoken !== '') {
-		const token = (Array.isArray(authtoken) ? authtoken[0] : authtoken);
-
-		if (token !== '') {
-			const user = await admin.auth().verifyIdToken(token!);
-			req.user = user;
-		}
-		else {
-			res.sendStatus(403);
-		}
-		next();
+	if (!authtoken) {
+		return res.status(401).json({ success: false, message: 'Authentication token required' });
 	}
-	else {
-		res.sendStatus(400);
+
+	const token = Array.isArray(authtoken) ? authtoken[0] : authtoken;
+
+	if (!token || token === '') {
+		return res.status(401).json({ success: false, message: 'Authentication token required' });
+	}
+
+	try {
+		const user = await admin.auth().verifyIdToken(token);
+		req.user = user;
+		next();
+	} catch (error) {
+		return res.status(403).json({ success: false, message: 'Invalid authentication token' });
 	}
 };
 
@@ -83,15 +85,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
 				}
 		});
 
-		app.post('/api/stories/:name/comments', async (req: Request, res: Response) => {
+		app.post('/api/stories/:name/comments', authMiddleware, async (req: AuthRequest, res: Response) => {
 				const { name } = req.params;
 				const { writtenBy, content } = req.body;
+				const uid = req.user?.uid as string;
 
-				const newComment = { writtenBy, content };
+				const allowed = (uid && uid.length > 0)
 
 				try {
-					const updatedStory = await Story.findOneAndUpdate({name}, {$push: {comments: newComment}}, { returnDocument: "after"});
-					res.status(200).json({ success: true, message: 'Successfully added comment', data: updatedStory });
+					if (allowed) {
+						const newComment = { writtenBy, content };
+						const updatedStory = await Story.findOneAndUpdate({name}, {$push: {comments: newComment}}, { returnDocument: "after"});
+						res.status(200).json({ success: true, message: 'Successfully added comment', data: updatedStory });
+					}
+					else {
+						res.status(403).json({ success: false, message: 'You must be logged in to add a Comment.' });
+					}
 				}
 				catch (err: any) {
 					console.error('Error in Likes update: ', err);
